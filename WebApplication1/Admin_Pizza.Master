@@ -1,0 +1,232 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin_Pizza.master.cs" Inherits="WebApplication1.Admin_Pizza" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title></title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <div id="form1">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+           
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pizza Point Admin Panel</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body, html {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fdf6e3;
+    color: #333;
+  }
+
+  /* Layout */
+  .container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Sidebar */
+  aside {
+    width: 260px;
+    background: #d46f00;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: width 0.3s ease;
+    box-shadow: 6px 0 15px rgba(180,90,0,0.5);
+  }
+  aside.collapsed {
+    width: 60px;
+  }
+  aside header {
+    padding: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+    background: #b05c00;
+    user-select: none;
+  }
+  nav {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+  }
+  nav a {
+    padding: 15px 25px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  nav a:hover {
+    background: #ffaa00;
+    color: #3f2700;
+  }
+  nav a svg {
+    vertical-align: middle;
+    margin-right: 12px;
+  }
+
+  /* Header */
+  header {
+    height: 60px;
+    background: linear-gradient(135deg, #d46f00, #f9b233);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 5px 15px rgba(180,90,0,0.4);
+    justify-content: space-between;
+    user-select: none;
+  }
+  #toggle-btn {
+    font-size: 1.4rem;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* Main content */
+  main {
+    flex-grow: 1;
+    padding: 25px;
+    overflow-y: auto;
+    background: #fffbe7;
+  }
+  main h2 {
+    margin-bottom: 20px;
+    color: #d46f00;
+  }
+
+  /* Dashboard widgets */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+  }
+  .card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(180,90,0,0.15);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+  .card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(180,90,0,0.25);
+  }
+  .card h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+    color: #b05c00;
+  }
+  .card p {
+    font-size: 16px;
+    font-weight: 600;
+    color: #6a3f00;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 720px) {
+    aside {
+      position: fixed;
+      height: 100vh;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      transform: translateX(-260px);
+      transition: transform 0.3s ease;
+    }
+    aside.open {
+      transform: translateX(0);
+    }
+    header {
+      padding-left: 15px;
+    }
+    main {
+      padding: 20px 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <aside id="sidebar">
+    <header>🍕 Pizza Point</header>
+    <nav>
+      <a href="Dashboard.aspx"><span>🏠</span> Dashboard</a>
+      <a href="Orders.aspx"><span>📦</span> Orders</a>
+      <a href="Products.aspx"><span>🍕</span> Products</a>
+      <a href="Customers.aspx"><span>👥</span> Customers</a>
+      <a href="Settings.aspx"><span>⚙️</span> Settings</a>
+      <a href="Logout.aspx"><span>🚪</span> Logout</a>
+    </nav>
+  </aside>
+
+  <div style="flex-grow:1; display:flex; flex-direction:column;">
+    <header>
+      <button id="toggle-btn" aria-label="Toggle Sidebar">☰</button>
+      <div>Admin Panel</div>
+      <div></div>
+    </header>
+       </asp:ContentPlaceHolder>
+       <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+           
+   
+
+ </asp:ContentPlaceHolder>
+       <asp:ContentPlaceHolder ID="ContentPlaceHolder3" runat="server">
+           <script>
+  const sidebar = document.getElementById('sidebar');
+  const toggleBtn = document.getElementById('toggle-btn');
+
+  toggleBtn.addEventListener('click', () => {
+    if(window.innerWidth <= 720){
+      // For small screens, toggle sidebar open/close by class 
+      sidebar.classList.toggle('open');
+    } else {
+      // For larger screens, toggle sidebar collapse (width)
+      sidebar.classList.toggle('collapsed');
+    }
+  });
+
+  // Optional: close mobile sidebar clicking outside
+  window.addEventListener('click', e => {
+    if(window.innerWidth <= 720 && !sidebar.contains(e.target) && !toggleBtn.contains(e.target)){
+      sidebar.classList.remove('open');
+    }
+  });
+           </script>
+
+</body>
+</html>
+
+ </asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>
